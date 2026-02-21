@@ -1,0 +1,30 @@
+import { initializeApp } from "firebase/app";
+import { getFirestore, collection, addDoc, serverTimestamp } from "firebase/firestore";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBtmw4KCWnEhHWawyacF2HfhZNiP_yjNMM",
+  authDomain: "cityvibe-app-eb721.firebaseapp.com",
+  projectId: "cityvibe-app-eb721",
+  storageBucket: "cityvibe-app-eb721.firebasestorage.app",
+  messagingSenderId: "642634640824",
+  appId: "1:642634640824:web:e30103f7dd0933a397f34d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+export const saveSearchHistory = async (city) => {
+    try {
+        const docRef = await addDoc(collection(db, "historial_busquedas"), {
+            ciudad: city,
+            fecha: serverTimestamp(), 
+            plataforma: "CityVibe Web",
+            usuario: "demo_user" 
+        });
+        console.log("Historial guardado con ID: ", docRef.id);
+        return true;
+    } catch (e) {
+        console.error("Error guardando en Firebase: ", e);
+        return false;
+    }
+};
